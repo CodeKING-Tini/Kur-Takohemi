@@ -25,7 +25,42 @@ Rezultatet do të shfaqen kur të kenë votuar të gjithë.
 
 ## Si provohet një eksport i dështuar
 
-1. Në një dosje prove, krijo një raport të vlefshëm me zgjedhjen `3` dhe ruaj një kopje për krahasim.
-2. Krijo një dosje me emrin `takimi.tmp` pranë `takimi.txt`. Ndrysho një votë dhe zgjidh përsëri `3`.
-3. Verifiko që programi njofton për gabimin, raporti përputhet me kopjen e ruajtur dhe dosja e provës mbetet e paprekur. Zgjedhja `2` duhet të funksionojë ende.
-4. Riemërto dosjen që krijove për provën dhe përsërit eksportin. Raporti i ri duhet të përputhet me rezultatin në ekran.
+Prova krijon një raport me katër votues në një dosje të veçantë. Pastaj zë emrin `takimi.tmp` dhe provon të eksportojë nga një seancë e re me zero votues. Skedari mund të quhet ende `takimi.txt` edhe nëse është zbrazur. Prandaj krahasojmë vlerën SHA-256 të përmbajtjes para dhe pas gabimit.
+
+Pas kompilimit, hap PowerShell në rrënjën e projektit. Komanda e parë përdor programin e kompiluar me g++. Nëse përdor Visual Studio në **Debug x64**, zëvendëso rrugën në atë komandë me `.\bin\x64\Debug\Kur-Takohemi.exe`.
+
+```powershell
+$exe = (Resolve-Path .\Kur-Takohemi.exe -ErrorAction Stop).Path
+$hyrja = Get-Content .\tests\demo.txt -ErrorAction Stop
+$prova = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
+New-Item -ItemType Directory -Path $prova -ErrorAction Stop | Out-Null
+Push-Location -LiteralPath $prova -ErrorAction Stop
+try {
+    $hyrja | & $exe | Out-Null
+    $para = (Get-FileHash .\takimi.txt -Algorithm SHA256 -ErrorAction Stop).Hash
+    New-Item -ItemType Directory -Path takimi.tmp -ErrorAction Stop | Out-Null
+    "3","2","0" | & $exe
+    $pas = (Get-FileHash .\takimi.txt -Algorithm SHA256 -ErrorAction Stop).Hash
+    $para -eq $pas
+    Test-Path -LiteralPath .\takimi.tmp -PathType Container
+} finally {
+    Pop-Location
+}
+```
+
+1. Zgjedhja `3` duhet të japë këshillën për emrin `takimi.tmp` dhe lejet e shkrimit. Nuk duhet të shfaqet mesazhi i suksesit.
+2. Zgjedhja `2` duhet të shfaqë `Votuan 0/4 anëtarë.`, që tregon se seanca vazhdon pas gabimit.
+3. Prit dy vlera `True`. E para tregon që përmbajtja e raportit mbeti e njëjtë. E dyta tregon që dosja e krijuar për provën ekziston ende.
+
+Për të kontrolluar që eksporti funksionon sërish, vazhdo në të njëjtën dritare PowerShell. Riemërto vetëm dosjen e provës. Këtë herë pritet konfirmimi i ruajtjes dhe në skedar duhet të shfaqet i njëjti raport me 0/4 votues si në ekran.
+
+```powershell
+Push-Location -LiteralPath $prova -ErrorAction Stop
+try {
+    Rename-Item -LiteralPath .\takimi.tmp -NewName dosja-e-proves -ErrorAction Stop
+    "2","3","0" | & $exe
+    Get-Content .\takimi.txt -Encoding UTF8
+} finally {
+    Pop-Location
+}
+```
