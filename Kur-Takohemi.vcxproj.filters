@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Altin Gashi">
+      <UniqueIdentifier>{8B573572-5CE1-4AB9-A5DB-683279B7F67B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Andi Shaqiri">
+      <UniqueIdentifier>{9F8DFC7F-FFE1-4AAD-B6F2-16ABAD4FFCAF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Malak Mourad">
+      <UniqueIdentifier>{1C2A535D-8069-494F-98EC-5A696A97AFFD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Alea Bujari">
+      <UniqueIdentifier>{0BC1D45E-73D6-4582-8222-E5F5B2886F5D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shared">
+      <UniqueIdentifier>{439C34B2-B94C-4E1B-BB2B-27D90C19F166}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="docs">
+      <UniqueIdentifier>{E3A3D808-1E00-44EB-9169-43AB8D528E62}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="tests">
+      <UniqueIdentifier>{6C91AE32-F79A-41FC-A7B4-14C173E581A2}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Altin Gashi\main.cpp">
+      <Filter>Altin Gashi</Filter>
+    </ClCompile>
+    <ClCompile Include="Andi Shaqiri\vota.cpp">
+      <Filter>Andi Shaqiri</Filter>
+    </ClCompile>
+    <ClCompile Include="Malak Mourad\numerimi.cpp">
+      <Filter>Malak Mourad</Filter>
+    </ClCompile>
+    <ClCompile Include="Alea Bujari\rezultati.cpp">
+      <Filter>Alea Bujari</Filter>
+    </ClCompile>
+    <ClInclude Include="Shared\takimi.h">
+      <Filter>Shared</Filter>
+    </ClInclude>
+    <None Include="Altin Gashi\01_Altin.drawio">
+      <Filter>Altin Gashi</Filter>
+    </None>
+    <None Include="Altin Gashi\README.md">
+      <Filter>Altin Gashi</Filter>
+    </None>
+    <None Include="Andi Shaqiri\02_Andi.drawio">
+      <Filter>Andi Shaqiri</Filter>
+    </None>
+    <None Include="Andi Shaqiri\README.md">
+      <Filter>Andi Shaqiri</Filter>
+    </None>
+    <None Include="Malak Mourad\03_Malak.drawio">
+      <Filter>Malak Mourad</Filter>
+    </None>
+    <None Include="Malak Mourad\README.md">
+      <Filter>Malak Mourad</Filter>
+    </None>
+    <None Include="Alea Bujari\04_Alea.drawio">
+      <Filter>Alea Bujari</Filter>
+    </None>
+    <None Include="Alea Bujari\README.md">
+      <Filter>Alea Bujari</Filter>
+    </None>
+    <None Include="docs\Grupi40.drawio">
+      <Filter>docs</Filter>
+    </None>
+    <None Include="tests\demo.txt">
+      <Filter>tests</Filter>
+    </None>
+    <None Include="tests\gabime.txt">
+      <Filter>tests</Filter>
+    </None>
+    <None Include="tests\zero.txt">
+      <Filter>tests</Filter>
+    </None>
+    <None Include="tests\barazim.txt">
+      <Filter>tests</Filter>
+    </None>
+    <None Include="tests\dy.txt">
+      <Filter>tests</Filter>
+    </None>
+    <None Include="README.md" />
+    <None Include="CMakeLists.txt" />
+    <None Include=".gitignore" />
+  </ItemGroup>
+</Project>
