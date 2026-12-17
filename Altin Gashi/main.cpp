@@ -30,7 +30,9 @@ void eksporto(const Takimi& takimi) {
 
     // Përdorim vetëm dosjen që krijuam vetë, pranë raportit përfundimtar.
     if (!std::filesystem::create_directory(dosja, gabim)) {
-        std::cout << "Gabim gjatë krijimit të dosjes së përkohshme takimi.tmp.\n";
+        std::cout << "Gabim gjatë krijimit të dosjes së përkohshme takimi.tmp.\n"
+                  << "Kontrolloni nëse emri takimi.tmp është i zënë dhe nëse keni "
+                  << "leje shkrimi në dosjen e punës.\n";
         return;
     }
 
